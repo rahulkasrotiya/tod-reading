@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TOD रीडिंग">
+<title>TOD रीडिंग</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--b:#1d4ed8;--g:#047857;--ln:#e2e8f0;--mut:#64748b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f1f5f9;color:#0f172a;font-family:system-ui,"Noto Sans Devanagari","Mangal",sans-serif;font-variant-numeric:tabular-nums;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--b);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:17px;margin:0;font-weight:800}
+.hb{display:flex;gap:8px}#reset{background:#fff;color:#1d4ed8;border:0;border-radius:10px;font-weight:800;font-size:13px;padding:6px 12px}#reset:active{transform:scale(.95)}
+#install{display:none;background:#fbbf24;border:0;border-radius:10px;font-weight:800;font-size:12px;padding:6px 10px}
+main{max-width:460px;margin:0 auto;padding:8px 10px}
+.rnd{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#475569;padding:2px 4px 0}
+.rnd input{width:18px;height:18px;accent-color:var(--g)}
+.card{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:10px;margin-top:8px;display:grid;grid-template-columns:1fr 1.25fr;gap:10px}
+.col{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cap{font-size:12px;font-weight:700;color:var(--mut);height:16px;display:flex;justify-content:space-between}
+.row{display:flex;align-items:center;gap:6px;background:#f8fafc;border:2px solid var(--ln);border-radius:10px;padding:0 8px;height:38px}
+.row:focus-within{border-color:var(--b);background:#fff}
+.row.g{border-color:#6ee7b7;background:#ecfdf5}
+.row.g:focus-within{border-color:var(--g);background:#fff}
+.row b{font-size:13px;color:var(--mut);min-width:20px}
+.row input{flex:1;min-width:0;width:100%;border:0;background:none;outline:0;font-family:inherit;font-size:18px;font-weight:800;text-align:right;color:#0f172a}
+.out{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:9px;background:#eff6ff}
+.out b{font-size:13px;color:var(--mut);min-width:20px}
+.out span{margin-left:auto;text-align:right;font-size:18px;font-weight:800;color:#1e3a8a}
+.tot{display:flex;align-items:center;gap:6px;height:38px;padding:0 10px;border-radius:10px;font-weight:800;font-size:14px}
+.tot span:first-child{min-width:20px}
+.tot span:last-child{font-size:18px;margin-left:auto;text-align:right}
+.tot.a{background:#dbeafe;color:#1e3a8a;justify-content:space-between}
+.tot.a span:first-child{min-width:0}
+.tot.n{background:var(--g);color:#fff}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+</style>
+</head>
+<body>
+<header><h1>⚡ TOD रीडिंग</h1><div class="hb"><button id="install" type="button">+ इंस्टॉल</button><button id="reset" type="button">रीसेट</button></div></header>
+<main>
+  <label class="rnd"><input type="checkbox" id="rnd" checked> पूरे अंक (बिना दशमलव)</label>
+  <section class="card" id="card"></section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+$('#card').innerHTML = `
+  <div class="col"><span class="cap">पुरानी रीडिंग / अनुपात</span>
+    ${[1,2,3,4].map(i => `<label class="row"><b>T${i}</b><input id="t${i}" type="number" inputmode="decimal" step="any" min="0" autocomplete="off" enterkeyhint="next"></label>`).join('')}
+    <div class="tot a"><span>कुल</span><span id="s-old">0</span></div></div>
+  <div class="col"><span class="cap">नई कुल रीडिंग</span>
+    <label class="row g"><b>=</b><input id="amt" type="number" inputmode="decimal" step="any" min="0" autocomplete="off" enterkeyhint="next"></label>
+    <label class="row g"><b>+</b><input id="add" type="number" inputmode="decimal" step="any" min="0" placeholder="बढ़ाएँ" autocomplete="off" enterkeyhint="done"></label>
+    <span class="cap">नई रीडिंग</span>
+    ${[1,2,3,4].map(i => `<div class="out"><b>T${i}</b><span id="n${i}">–</span></div>`).join('')}
+    <div class="tot n"><span>कुल</span><span id="n-t">–</span></div></div>`;
+
+const num = v => { const n = parseFloat(v); return n > 0 ? n : 0; };
+const val = id => num($('#' + id).value);
+const fmt = (x, r) => r ? String(Math.round(x)) : (Math.round(x * 100) / 100).toFixed(2);
+const clean = x => fmt(x, false).replace(/\.00$/, '');
+const sum = a => a.reduce((x, y) => x + y, 0);
+
+// चारों का जोड़ हमेशा कुल के बराबर रहे (Largest Remainder)
+function dist(ex, target, dec) {
+  const f = Math.pow(10, dec), T = Math.round(target * f);
+  const it = ex.map((v, i) => { const s = v * f, fl = Math.floor(s + 1e-9); return { i, fl, r: s - fl }; });
+  let d = T - sum(it.map(x => x.fl));
+  const s = [...it].sort((a, b) => b.r - a.r);
+  for (let k = 0; k < s.length && d !== 0; k++) {
+    if (d > 0) { s[k].fl++; d--; } else if (s[k].fl > 0) { s[k].fl--; d++; }
+  }
+  const out = []; it.forEach(x => out[x.i] = x.fl / f);
+  return out;
+}
+
+function calc() {
+  const r = $('#rnd').checked, dec = r ? 0 : 2;
+  const o = [1,2,3,4].map(i => val('t' + i)), os = sum(o), nt = val('amt');
+  $('#s-old').textContent = clean(os);
+  if (os <= 0 || nt <= 0) {
+    [1,2,3,4].forEach(i => $('#n' + i).textContent = '–');
+    $('#n-t').textContent = '–';
+    return;
+  }
+  // नई कुल रीडिंग को T1-T4 के अनुपात में बाँटें
+  const nw = dist(o.map(x => nt * x / os), nt, dec);
+  [1,2,3,4].forEach(i => $('#n' + i).textContent = fmt(nw[i-1], r));
+  $('#n-t').textContent = fmt(sum(nw), r);
+}
+
+$('#rnd').onchange = calc;
+// नई कुल रीडिंग और "+ बढ़ाएँ" आपस में जुड़े हैं: एक भरो तो दूसरा अपने आप भर जाता है
+let last = 'amt';
+document.addEventListener('input', e => {
+  const id = e.target.id;
+  if (e.target.tagName !== 'INPUT') return;
+  if (id === 'amt' || id === 'add') last = id;
+  const os = sum([1,2,3,4].map(i => val('t' + i)));
+  if (last === 'add') {
+    $('#amt').value = $('#add').value === '' ? '' : clean(os + val('add'));
+  } else {
+    const nt = val('amt');
+    $('#add').value = ($('#amt').value === '' || nt < os) ? '' : clean(nt - os);
+  }
+  calc();
+});
+
+// Enter दबाने पर अगले बॉक्स में जाएँ (T1 → T2 → T3 → T4 → नई कुल रीडिंग → बढ़ाएँ)
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.target.type !== 'number') return;
+  e.preventDefault();
+  const ins = [...document.querySelectorAll('#card input')];
+  const nx = ins[ins.indexOf(e.target) + 1];
+  if (nx) nx.focus(); else e.target.blur();
+});
+// बॉक्स पर जाते ही पूरा नंबर चुन जाए
+document.addEventListener('focusin', e => {
+  if (e.target.type === 'number') setTimeout(() => { try { e.target.select(); } catch (x) {} }, 0);
+});
+
+// कुछ भी सेव नहीं होता: हर बार खाली खुलता है
+function clearAll() { document.querySelectorAll('input[type=number]').forEach(i => i.value = ''); calc(); }
+clearAll();
+$('#reset').onclick = () => { clearAll(); $('#t1').focus(); };
+window.addEventListener('pageshow', e => { if (e.persisted) clearAll(); });
+
+// PWA: ऑफलाइन चलाने के लिए ऐप फ़ाइलें सेव होती हैं (आपका डेटा नहीं)
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+let dp;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; $('#install').style.display = 'block'; });
+$('#install').onclick = async () => {
+  if (!dp) return; dp.prompt(); await dp.userChoice; dp = null; $('#install').style.display = 'none';
+};
+</script>
+</body>
+</html>
