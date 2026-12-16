@@ -42,13 +42,39 @@ main{max-width:460px;margin:0 auto;padding:8px 10px}
 .tot.n{background:var(--g);color:#fff}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield}
+#top{position:relative;display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s ease}
+#topin{overflow:hidden;min-height:0;transition:filter .3s,opacity .3s}
+#back{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;border:0;border-radius:16px;background:transparent;opacity:0;visibility:hidden;font:inherit;font-weight:800;font-size:14px;color:var(--b);transition:opacity .3s,visibility .3s}
+body.ty #top{grid-template-rows:0fr}
+body.ty #topin{filter:blur(3px);opacity:.5;min-height:56px;max-height:56px}
+body.ty #back{opacity:1;visibility:visible}
+.tly{background:#fff;border:1px solid var(--ln);border-radius:16px;margin-top:10px;overflow:hidden}
+#topen{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:none;padding:14px 12px;font:inherit;font-size:15px;font-weight:800;color:#0f172a}
+.tbody{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s ease,visibility .4s}
+body.ty .tbody{grid-template-rows:1fr;visibility:visible}
+.tin{overflow:hidden;min-height:0}
+.tpad{display:flex;flex-direction:column;gap:6px;padding:0 10px 10px}
+.tpad .row b{min-width:42px;font-size:15px;color:#334155}
+.tpad .row.wide b{min-width:auto}
+.tpad .row input{text-align:center}
+.tpad .row i{font-style:normal;min-width:78px;text-align:right;font-size:15px;font-weight:800;color:#1e3a8a}
+.res{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 12px;border-radius:10px;font-weight:800;background:#f1f5f9;color:var(--mut)}
+.res span:last-child{font-size:20px}
+.res.kam{background:#dc2626;color:#fff}.res.jyada{background:#d97706;color:#fff}.res.ok{background:var(--g);color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><h1>⚡ TOD रीडिंग</h1><div class="hb"><button id="install" type="button">+ इंस्टॉल</button><button id="reset" type="button">रीसेट</button></div></header>
 <main>
+  <div id="top"><div id="topin">
   <label class="rnd"><input type="checkbox" id="rnd" checked> पूरे अंक (बिना दशमलव)</label>
   <section class="card" id="card"></section>
+  </div><button id="back" type="button">↓ TOD रीडिंग पर वापस</button></div>
+  <section class="tly">
+    <button id="topen" type="button" aria-expanded="false"><span>💵 नोट टैली</span><span id="tarrow">खोलें ›</span></button>
+    <div class="tbody"><div class="tin"><div class="tpad" id="tpad"></div></div></div>
+  </section>
 </main>
 
 <script>
@@ -63,6 +89,38 @@ $('#card').innerHTML = `
     <span class="cap">नई रीडिंग</span>
     ${[1,2,3,4].map(i => `<div class="out"><b>T${i}</b><span id="n${i}">–</span></div>`).join('')}
     <div class="tot n"><span>कुल</span><span id="n-t">–</span></div></div>`;
+
+const DEN = [500,200,100,50,20,10];
+$('#tpad').innerHTML = `
+  <label class="row g wide"><b>टोटल (होना चाहिए)</b><input id="exp" type="number" inputmode="decimal" step="any" min="0" autocomplete="off" enterkeyhint="next"></label>
+  ${DEN.map(d => `<label class="row"><b>${d}</b><span>×</span><input id="c${d}" type="number" inputmode="numeric" step="1" min="0" autocomplete="off" enterkeyhint="next"><i id="v${d}">0</i></label>`).join('')}
+  <label class="row"><b>Coin</b><span>₹</span><input id="coin" type="number" inputmode="decimal" step="any" min="0" autocomplete="off" enterkeyhint="done"><i id="vcoin">0</i></label>
+  <div class="tot a"><span id="tn">नोटों का कुल</span><span id="tsum">₹0</span></div>
+  <div class="res" id="res"><span id="rl">कम / ज़्यादा</span><span id="rv">–</span></div>`;
+
+const rs = x => (Math.round(x * 100) / 100).toLocaleString('en-IN');
+function tally() {
+  let t = 0, n = 0;
+  DEN.forEach(d => { const c = Math.floor(val('c' + d)); n += c; t += c * d; $('#v' + d).textContent = rs(c * d); });
+  t += val('coin');
+  $('#vcoin').textContent = rs(val('coin'));
+  $('#tsum').textContent = '₹' + rs(t);
+  $('#tn').textContent = n ? `कुल (${n} नोट)` : 'नोटों का कुल';
+  const has = $('#exp').value !== '', df = Math.round((t - val('exp')) * 100) / 100;
+  $('#res').className = 'res' + (!has ? '' : df < 0 ? ' kam' : df > 0 ? ' jyada' : ' ok');
+  $('#rl').textContent = !has ? 'कम / ज़्यादा' : df < 0 ? 'कम है' : df > 0 ? 'ज़्यादा है' : 'बराबर है';
+  $('#rv').textContent = !has ? '–' : df === 0 ? '✓' : '₹' + rs(Math.abs(df));
+}
+function mode(on) {
+  document.activeElement && document.activeElement.blur();
+  document.body.classList.toggle('ty', on);
+  $('#topin').inert = on;
+  $('#topen').setAttribute('aria-expanded', on);
+  $('#tarrow').textContent = on ? 'बंद करें ×' : 'खोलें ›';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('#topen').onclick = () => mode(!document.body.classList.contains('ty'));
+$('#back').onclick = () => mode(false);
 
 const num = v => { const n = parseFloat(v); return n > 0 ? n : 0; };
 const val = id => num($('#' + id).value);
@@ -104,6 +162,7 @@ let last = 'amt';
 document.addEventListener('input', e => {
   const id = e.target.id;
   if (e.target.tagName !== 'INPUT') return;
+  if (e.target.closest('#tpad')) { tally(); return; }
   if (id === 'amt' || id === 'add') last = id;
   const os = sum([1,2,3,4].map(i => val('t' + i)));
   if (last === 'add') {
@@ -119,7 +178,7 @@ document.addEventListener('input', e => {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.target.type !== 'number') return;
   e.preventDefault();
-  const ins = [...document.querySelectorAll('#card input')];
+  const ins = [...document.querySelectorAll(e.target.closest('#tpad') ? '#tpad input' : '#card input')];
   const nx = ins[ins.indexOf(e.target) + 1];
   if (nx) nx.focus(); else e.target.blur();
 });
@@ -129,9 +188,13 @@ document.addEventListener('focusin', e => {
 });
 
 // कुछ भी सेव नहीं होता: हर बार खाली खुलता है
-function clearAll() { document.querySelectorAll('input[type=number]').forEach(i => i.value = ''); calc(); }
+function clearAll(sel = '') { document.querySelectorAll(sel + ' input[type=number]').forEach(i => i.value = ''); calc(); tally(); }
 clearAll();
-$('#reset').onclick = () => { clearAll(); $('#t1').focus(); };
+// रीसेट सिर्फ़ खुले हुए हिस्से को खाली करता है
+$('#reset').onclick = () => {
+  const ty = document.body.classList.contains('ty');
+  clearAll(ty ? '#tpad' : '#card'); $(ty ? '#exp' : '#t1').focus();
+};
 window.addEventListener('pageshow', e => { if (e.persisted) clearAll(); });
 
 // PWA: ऑफलाइन चलाने के लिए ऐप फ़ाइलें सेव होती हैं (आपका डेटा नहीं)
