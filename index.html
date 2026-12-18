@@ -160,7 +160,7 @@ body.mobv #vMob{display:block}
   </div>
   <div id="vMob">
     <section class="mc">
-      <label class="row"><b>IVRS</b><input id="ivrs" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="IVRS नंबर"></label>
+      <label class="row"><b>IVRS</b><input id="ivrs" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="10 अंक"></label>
       <label class="row"><b>मोबाइल</b><input id="mno" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="10 अंक"></label>
       <div id="merr" role="alert"></div>
       <button id="madd" type="button">➕ जोड़ें</button>
@@ -406,8 +406,9 @@ function addMob() {
   const iv = $('#ivrs').value.replace(/\D/g, '');
   let mb = $('#mno').value.replace(/\D/g, '');
   if (mb.length === 12 && mb.startsWith('91')) mb = mb.slice(2); else if (mb.length === 11 && mb[0] === '0') mb = mb.slice(1);
-  const err = !iv ? 'IVRS नंबर डालें' : !/^[6-9]\d{9}$/.test(mb) ? 'मोबाइल नंबर 10 अंक का सही डालें' : '';
-  if (err) { $('#merr').textContent = err; $(!iv ? '#ivrs' : '#mno').focus(); return; }
+  const okIv = /^\d{10}$/.test(iv);
+  const err = !okIv ? 'IVRS नंबर सिर्फ 10 अंक का होना चाहिए' : !/^[6-9]\d{9}$/.test(mb) ? 'मोबाइल नंबर सिर्फ 10 अंक का होना चाहिए' : '';
+  if (err) { $('#merr').textContent = err; $(!okIv ? '#ivrs' : '#mno').focus(); return; }
   const a = mRead();
   if (!a) { $('#merr').textContent = 'फोन में सेव नहीं हो पाया, दोबारा कोशिश करें'; return; }
   const n = new Date();
