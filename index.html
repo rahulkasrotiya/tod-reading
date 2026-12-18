@@ -42,18 +42,8 @@ main{max-width:460px;margin:0 auto;padding:8px 10px}
 .tot.n{background:var(--g);color:#fff}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield}
-#top{position:relative;display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s ease}
-#topin{overflow:hidden;min-height:0;transition:filter .3s,opacity .3s}
-#back{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;border:0;border-radius:16px;background:transparent;opacity:0;visibility:hidden;font:inherit;font-weight:800;font-size:14px;color:var(--b);transition:opacity .3s,visibility .3s}
-body.ty #top{grid-template-rows:0fr}
-body.ty #topin{filter:blur(3px);opacity:.5;min-height:56px;max-height:56px}
-body.ty #back{opacity:1;visibility:visible}
-.tly{background:#fff;border:1px solid var(--ln);border-radius:16px;margin-top:10px;overflow:hidden}
-#topen{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:none;padding:14px 12px;font:inherit;font-size:15px;font-weight:800;color:#0f172a}
-.tbody{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s ease,visibility .4s}
-body.ty .tbody{grid-template-rows:1fr;visibility:visible}
-.tin{overflow:hidden;min-height:0}
-.tpad{display:flex;flex-direction:column;gap:6px;padding:0 10px 10px}
+.tly{background:#fff;border:1px solid var(--ln);border-radius:16px;margin-top:8px;overflow:hidden}
+.tpad{display:flex;flex-direction:column;gap:6px}
 .tpad .row b{min-width:42px;font-size:15px;color:#334155}
 .tpad .row.wide b{min-width:auto}
 .tpad .row input{text-align:center}
@@ -72,17 +62,7 @@ body.ty .tbody{grid-template-rows:1fr;visibility:visible}
 #hist summary b{font-size:16px;color:#1e3a8a}
 #hist .d{padding:0 10px 10px;font-size:14px;line-height:1.8}
 #hist .d button{display:block;margin-top:6px;border:0;border-radius:8px;background:#fee2e2;color:#b91c1c;font:inherit;font-weight:700;padding:7px 12px}
-body.ty header{display:none}
-body.ty main{padding-top:calc(4px + env(safe-area-inset-top))}
-body.ty #top{visibility:hidden;transition:grid-template-rows .4s ease,visibility .4s}
-body.ty #topin{min-height:0;max-height:none;opacity:0}
-body.ty #back{display:none}
-body.ty .tly{margin-top:0}
-.thead{display:flex;align-items:center}
-#treset{display:none;border:0;border-radius:9px;background:#eff6ff;color:var(--b);font:inherit;font-size:13px;font-weight:800;padding:7px 10px;margin-right:8px}
-body.ty #treset{display:block}
-body.ty #topen{padding:8px 10px}
-.tpad{gap:4px;padding:0 6px 6px}
+.tpad{gap:4px;padding:6px}
 .tpad .row{height:34px}
 .tpad .row input{font-size:17px}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
@@ -97,20 +77,35 @@ body.ty #topen{padding:8px 10px}
 .tres .tot span:last-child,.tres .res span:last-child{margin:0;font-size:17px}
 #tsave{height:40px}
 #tmsg:empty{display:none}
+.hl{display:flex;align-items:center;gap:10px;min-width:0}
+#menu{width:38px;height:38px;flex:none;border:0;border-radius:10px;background:rgba(255,255,255,.18);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 9px}
+#menu i{display:block;height:3px;border-radius:2px;background:#fff}
+#menu:active{background:rgba(255,255,255,.32)}
+#scrim{position:fixed;inset:0;z-index:20;background:rgba(15,23,42,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:min(290px,82vw);z-index:21;background:#fff;transform:translateX(-102%);visibility:hidden;transition:transform .28s ease,visibility .28s;padding:calc(18px + env(safe-area-inset-top)) 12px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:4px 0 24px rgba(0,0,0,.2)}
+#drawer h2{margin:0 4px 6px;font-size:15px;color:var(--mut)}
+.mi{display:flex;align-items:center;gap:10px;width:100%;border:2px solid var(--ln);border-radius:12px;background:#f8fafc;padding:14px 12px;font:inherit;font-size:16px;font-weight:800;color:#0f172a;text-align:left}
+.mi.on{border-color:var(--b);background:#eff6ff;color:#1e3a8a}
+body.mo #scrim{opacity:1;visibility:visible}
+body.mo #drawer{transform:none;visibility:visible}
+#vNote{display:none}
+body.nv #vTod{display:none}
+body.nv #vNote{display:block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>⚡ TOD रीडिंग</h1><div class="hb"><button id="install" type="button">+ इंस्टॉल</button><button id="reset" type="button">रीसेट</button></div></header>
+<header><div class="hl"><button id="menu" type="button" aria-label="मेन्यू"><i></i><i></i><i></i></button><h1 id="ttl">⚡ TOD रीडिंग</h1></div><div class="hb"><button id="install" type="button">+ इंस्टॉल</button><button id="reset" type="button">रीसेट</button></div></header>
+<div id="scrim"></div>
+<nav id="drawer" aria-label="मेन्यू" inert><h2>मेन्यू</h2><button class="mi on" type="button" data-v="t">⚡ TOD रीडिंग</button><button class="mi" type="button" data-v="n">💵 नोट टैली</button></nav>
 <main>
-  <div id="top"><div id="topin">
-  <label class="rnd"><input type="checkbox" id="rnd" checked> पूरे अंक (बिना दशमलव)</label>
-  <section class="card" id="card"></section>
-  </div><button id="back" type="button">↓ TOD रीडिंग पर वापस</button></div>
-  <section class="tly">
-    <div class="thead"><button id="topen" type="button" aria-expanded="false"><span>💵 नोट टैली</span><span id="tarrow">खोलें ›</span></button><button id="treset" type="button">रीसेट</button></div>
-    <div class="tbody"><div class="tin"><div class="tpad" id="tpad"></div></div></div>
-  </section>
+  <div id="vTod">
+    <label class="rnd"><input type="checkbox" id="rnd" checked> पूरे अंक (बिना दशमलव)</label>
+    <section class="card" id="card"></section>
+  </div>
+  <div id="vNote">
+    <section class="tly"><div class="tpad" id="tpad"></div></section>
+  </div>
 </main>
 
 <script>
@@ -194,18 +189,20 @@ function tally() {
   $('#rl').textContent = !has ? 'कम / ज़्यादा' : df < 0 ? 'कम है' : df > 0 ? 'ज़्यादा है' : 'बराबर है';
   $('#rv').textContent = !has ? '–' : df === 0 ? '✓' : '₹' + rs(Math.abs(df));
 }
-function mode(on) {
-  document.activeElement && document.activeElement.blur();
-  document.body.classList.toggle('ty', on);
-  $('#topin').inert = on;
-  $('#topen').setAttribute('aria-expanded', on);
-  $('#tarrow').textContent = on ? 'बंद करें ×' : 'खोलें ›';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+// ☰ मेन्यू: TOD रीडिंग / नोट टैली
+function setMenu(on) { document.body.classList.toggle('mo', on); $('#drawer').inert = !on; }
+function view(v) {
+  setMenu(false);
+  document.body.classList.toggle('nv', v === 'n');
+  $('#ttl').textContent = v === 'n' ? '💵 नोट टैली' : '⚡ TOD रीडिंग';
+  document.querySelectorAll('.mi').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  window.scrollTo(0, 0);
 }
-$('#topen').onclick = () => mode(!document.body.classList.contains('ty'));
-$('#back').onclick = () => mode(false);
+$('#menu').onclick = () => { document.activeElement && document.activeElement.blur(); setMenu(true); };
+$('#scrim').onclick = () => setMenu(false);
+document.querySelectorAll('.mi').forEach(b => b.onclick = () => view(b.dataset.v));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 $('#tsave').onclick = saveTally;
-$('#treset').onclick = () => { clearAll('#tpad'); $('#exp').focus(); };
 drawHist();
 
 const num = v => { const n = parseFloat(v); return n > 0 ? n : 0; };
@@ -278,8 +275,8 @@ function clearAll(sel = '') { document.querySelectorAll(sel + ' input[type=numbe
 clearAll();
 // रीसेट सिर्फ़ खुले हुए हिस्से को खाली करता है
 $('#reset').onclick = () => {
-  const ty = document.body.classList.contains('ty');
-  clearAll(ty ? '#tpad' : '#card'); $(ty ? '#exp' : '#t1').focus();
+  const nv = document.body.classList.contains('nv');
+  clearAll(nv ? '#tpad' : '#card'); $(nv ? '#exp' : '#t1').focus();
 };
 window.addEventListener('pageshow', e => { if (e.persisted) clearAll(); });
 
