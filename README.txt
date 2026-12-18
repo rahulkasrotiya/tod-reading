@@ -4,4 +4,4 @@ GitHub par upload karne ke steps
 3. Repository > Settings > Pages > Source: "Deploy from a branch" > Branch: main, folder: / (root) > Save.
 4. 1-2 minute baad link milega: https://<username>.github.io/<repo-name>/
 5. Phone ke Chrome me wo link kholo > menu > "Install app" / "Add to Home Screen".
-Update karne ke liye sw.js me pehli line ka version (tod-v9) badal do, taaki phone nayi file le le.
+Update karne ke liye sw.js me pehli line ka version (tod-v10) badal do, taaki phone nayi file le le.
