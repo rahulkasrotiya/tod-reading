@@ -358,7 +358,7 @@ document.querySelectorAll('.mi').forEach(b => b.onclick = () => view(b.dataset.v
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
 // मोबाइल नंबर: Google Sheet "Mobile No" में जाता है (Apps Script Web App से)
-const MOB_URL = '';
+const MOB_URL = 'https://script.google.com/macros/s/AKfycbxwNVOc8y66Iz_gYDRfkzSRdeah9VTmJpfBmUAtW0dnkVYw2itZYNcA7o87o2DKN8tYAA/exec';
 const MQ = 'tod-mobile-list';
 function mRead() { try { const a = JSON.parse(localStorage.getItem(MQ) || '[]'); return Array.isArray(a) ? a : null; } catch (x) { return null; } }
 function mWrite(a) {
