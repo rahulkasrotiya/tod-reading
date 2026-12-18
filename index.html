@@ -98,74 +98,11 @@ body.ty #topen{padding:8px 10px}
 #tsave{height:40px}
 #tmsg:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.hl{display:flex;align-items:center;gap:10px;min-width:0}
-#menu{width:38px;height:38px;flex:none;border:0;border-radius:10px;background:rgba(255,255,255,.18);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 9px}
-#menu i{display:block;height:3px;border-radius:2px;background:#fff}
-#menu:active{background:rgba(255,255,255,.32)}
-#scrim{position:fixed;inset:0;z-index:20;background:rgba(15,23,42,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-#drawer{position:fixed;top:0;bottom:0;left:0;width:min(290px,82vw);z-index:21;background:#fff;transform:translateX(-102%);visibility:hidden;transition:transform .28s ease,visibility .28s;padding:calc(18px + env(safe-area-inset-top)) 12px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:4px 0 24px rgba(0,0,0,.2)}
-#drawer h2{margin:0 4px 6px;font-size:15px;color:var(--mut)}
-.mi{display:flex;align-items:center;gap:10px;width:100%;border:2px solid var(--ln);border-radius:12px;background:#f8fafc;padding:14px 12px;font:inherit;font-size:16px;font-weight:800;color:#0f172a;text-align:left}
-.mi.on{border-color:var(--b);background:#eff6ff;color:#1e3a8a}
-body.mo #scrim{opacity:1;visibility:visible}
-body.mo #drawer{transform:none;visibility:visible}
-#vMob{display:none}
-body.mobv #vTod{display:none}
-body.mobv #vMob{display:block}
-.mc{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
-.mc .row b{min-width:62px}
-.mc .row input{text-align:right}
-[hidden]{display:none!important}
-.err{min-height:18px;font-size:13px;font-weight:700;color:#dc2626;text-align:center}
-.err:empty{display:none}
-.big{height:50px;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-size:17px;font-weight:800}
-.big:active{transform:scale(.98)}
-.mh{font-size:14px;color:#334155}
-.mc>div.who{flex-direction:row}
-.who{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:15px}
-.who button{border:0;border-radius:8px;background:#eff6ff;color:var(--b);font:inherit;font-size:13px;font-weight:800;padding:7px 10px;margin-left:6px}
-#mstat{font-size:12px;font-weight:700;text-align:center;color:#b45309}
-#mstat:empty{display:none}
-.mc h3{margin:0;font-size:14px;color:#334155}
-.mc summary{font-size:14px;font-weight:800;color:#334155;padding:2px 0}
-.mc>div{display:flex;flex-direction:column;gap:6px}
-#plist,#dlist{margin-top:2px}
-.emp{font-size:13px;color:var(--mut);text-align:center;padding:8px}
-.mr{display:flex;flex-direction:column;gap:6px;background:#f8fafc;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;transition:opacity .25s,transform .25s}
-.mr.new{animation:mrin .4s ease;border-color:#6ee7b7}
-.mr.out{opacity:0;transform:translateX(40px)}
-.mr.pend{border-style:dashed}
-.mt{display:flex;align-items:center;gap:8px}
-.mt .no{min-width:26px;height:26px;border-radius:13px;background:#dbeafe;color:#1e3a8a;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
-.mt b{font-size:18px;letter-spacing:.5px;flex:1}
-.mr small{color:var(--mut);font-weight:700;font-size:12px}
-.mb{display:flex;gap:6px}
-.mb button{flex:1;height:38px;border:0;border-radius:9px;font:inherit;font-size:13px;font-weight:800;background:#e2e8f0;color:#0f172a}
-.mb button.ok{background:var(--g);color:#fff;flex:1.6}
-.mb button.un{background:#fef3c7;color:#92400e}
-@keyframes mrin{from{opacity:0;transform:translateY(-12px) scale(.97)}to{opacity:1;transform:none}}
-#ok{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden}
-#ok.show{visibility:visible;animation:okbg 1.3s ease forwards}
-.okc{background:#fff;border-radius:22px;padding:22px 30px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 12px 40px rgba(0,0,0,.28);font-weight:800;color:#065f46;font-size:16px;text-align:center}
-#ok.show .okc{animation:okpop 1.3s cubic-bezier(.2,1.3,.4,1) forwards}
-.okc svg{width:76px;height:76px;fill:none;stroke:var(--g);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.okc circle{stroke-dasharray:151;stroke-dashoffset:151}
-.okc path{stroke-dasharray:40;stroke-dashoffset:40}
-#ok.show circle{animation:okdraw .5s .05s ease forwards}
-#ok.show path{animation:okdraw .35s .4s ease forwards}
-@keyframes okdraw{to{stroke-dashoffset:0}}
-@keyframes okpop{0%{transform:scale(.6);opacity:0}25%{transform:scale(1);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:0}}
-@keyframes okbg{0%{opacity:0}15%,80%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.mr,#ok.show .okc,#ok.show circle,#ok.show path{animation-duration:.01s!important}}
 </style>
 </head>
 <body>
-<header><div class="hl"><button id="menu" type="button" aria-label="मेन्यू"><i></i><i></i><i></i></button><h1 id="ttl">⚡ TOD रीडिंग</h1></div><div class="hb"><button id="install" type="button">+ इंस्टॉल</button><button id="reset" type="button">रीसेट</button></div></header>
-<div id="scrim"></div>
-<nav id="drawer" aria-label="मेन्यू" inert><h2>मेन्यू</h2><button class="mi on" type="button" data-v="t">⚡ TOD रीडिंग</button><button class="mi" type="button" data-v="m">📱 मोबाइल नंबर जोड़ें</button></nav>
-<div id="ok" aria-live="polite"><div class="okc"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><div id="okt">जुड़ गया</div></div></div>
+<header><h1>⚡ TOD रीडिंग</h1><div class="hb"><button id="install" type="button">+ इंस्टॉल</button><button id="reset" type="button">रीसेट</button></div></header>
 <main>
-  <div id="vTod">
   <div id="top"><div id="topin">
   <label class="rnd"><input type="checkbox" id="rnd" checked> पूरे अंक (बिना दशमलव)</label>
   <section class="card" id="card"></section>
@@ -174,28 +111,6 @@ body.mobv #vMob{display:block}
     <div class="thead"><button id="topen" type="button" aria-expanded="false"><span>💵 नोट टैली</span><span id="tarrow">खोलें ›</span></button><button id="treset" type="button">रीसेट</button></div>
     <div class="tbody"><div class="tin"><div class="tpad" id="tpad"></div></div></div>
   </section>
-  </div>
-  <div id="vMob">
-    <section class="mc" id="msetup" hidden>
-      <b class="mh">पहली बार: अपना नाम और टीम कोड डालें</b>
-      <label class="row"><b>नाम</b><input id="uname" type="text" maxlength="30" autocomplete="off" enterkeyhint="next" placeholder="आपका नाम"></label>
-      <label class="row"><b>कोड</b><input id="ucode" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="टीम कोड"></label>
-      <div id="serr" class="err" role="alert"></div>
-      <button id="sgo" class="big" type="button">आगे बढ़ें</button>
-    </section>
-    <div id="mmain" hidden>
-      <section class="mc">
-        <div class="who"><span>👤 <b id="wname"></b></span><span><button id="wedit" type="button">✏️ बदलें</button><button id="wref" type="button">🔄</button></span></div>
-        <label class="row"><b>IVRS</b><input id="ivrs" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="10 अंक"></label>
-        <label class="row"><b>मोबाइल</b><input id="mno" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="10 अंक"></label>
-        <div id="merr" class="err" role="alert"></div>
-        <button id="madd" class="big" type="button">➕ जोड़ें</button>
-        <div id="mstat"></div>
-      </section>
-      <section class="mc"><h3 id="ph">बाकी</h3><div id="plist"></div></section>
-      <details class="mc" id="ddet"><summary id="dsum">✅ Add हो गए</summary><div id="dlist"></div></details>
-    </div>
-  </div>
 </main>
 
 <script>
@@ -334,7 +249,6 @@ document.addEventListener('input', e => {
   const id = e.target.id;
   if (e.target.tagName !== 'INPUT') return;
   if (e.target.closest('#tpad')) { tally(); return; }
-  if (e.target.closest('#vMob')) { $('#merr').textContent = ''; $('#serr').textContent = ''; return; }
   if (id === 'amt' || id === 'add') last = id;
   const os = sum([1,2,3,4].map(i => val('t' + i)));
   if (last === 'add') {
@@ -364,185 +278,10 @@ function clearAll(sel = '') { document.querySelectorAll(sel + ' input[type=numbe
 clearAll();
 // रीसेट सिर्फ़ खुले हुए हिस्से को खाली करता है
 $('#reset').onclick = () => {
-  if (document.body.classList.contains('mobv')) { $('#ivrs').value = ''; $('#mno').value = ''; $('#merr').textContent = ''; $('#ivrs').focus(); return; }
   const ty = document.body.classList.contains('ty');
   clearAll(ty ? '#tpad' : '#card'); $(ty ? '#exp' : '#t1').focus();
 };
 window.addEventListener('pageshow', e => { if (e.persisted) clearAll(); });
-
-// ☰ मेन्यू: TOD रीडिंग / मोबाइल नंबर जोड़ें
-function setMenu(on) { document.body.classList.toggle('mo', on); $('#drawer').inert = !on; }
-function view(v) {
-  setMenu(false);
-  document.body.classList.toggle('mobv', v === 'm');
-  $('#ttl').textContent = v === 'm' ? '📱 मोबाइल नंबर' : '⚡ TOD रीडिंग';
-  document.querySelectorAll('.mi').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-  window.scrollTo(0, 0);
-  if (v === 'm') mobOpen();
-}
-$('#menu').onclick = () => { document.activeElement && document.activeElement.blur(); setMenu(true); };
-$('#scrim').onclick = () => setMenu(false);
-document.querySelectorAll('.mi').forEach(b => b.onclick = () => view(b.dataset.v));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-
-// मोबाइल नंबर: सबका साझा हिसाब Google Sheet "Mobile No" में रहता है (Apps Script Web App + टीम कोड)
-const MOB_URL = 'https://script.google.com/macros/s/AKfycbxwNVOc8y66Iz_gYDRfkzSRdeah9VTmJpfBmUAtW0dnkVYw2itZYNcA7o87o2DKN8tYAA/exec';
-const UK = 'tod-mob-user', QK = 'tod-mob-queue', CK = 'tod-mob-cache';
-const ld = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? f : v; } catch (x) { return f; } };
-const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (x) { return false; } };
-let user = ld(UK, null), syncing = false, poll, lastNew = '';
-
-// पुराने वर्ज़न में फोन में रुके हुए नंबर नई कतार में ले आओ
-(function () {
-  const old = ld('tod-mobile-list', null);
-  if (old) {
-    const q = ld(QK, []);
-    old.filter(x => !x.ok && !x.bad && /^\d{10}$/.test(x.ivrs)).forEach(x => q.push({ op: 'add', id: x.id, date: x.date, time: x.time, ivrs: x.ivrs, mobile: x.mobile }));
-    sv(QK, q);
-    try { localStorage.removeItem('tod-mobile-list'); } catch (x) {}
-  }
-})();
-
-async function call(payload, code) {
-  const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 20000);
-  try {
-    const r = await fetch(MOB_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ code: code || (user && user.code) }, payload)), signal: ac.signal });
-    return await r.json();
-  } finally { clearTimeout(tm); }
-}
-function model() {
-  const m = new Map();
-  ld(CK, []).forEach(r => m.set(r.id, Object.assign({}, r, { pend: false })));
-  ld(QK, []).forEach(op => {
-    if (op.op === 'add') {
-      if (!m.has(op.id)) m.set(op.id, { id: op.id, date: op.date, time: op.time, ivrs: op.ivrs, mobile: op.mobile, name: op.name || (user && user.name) || '', status: 'Pending', by: '', on: '', pend: true });
-    } else {
-      const r = m.get(op.id);
-      if (r) { r.status = op.op === 'done' ? 'Added' : 'Pending'; r.by = op.op === 'done' ? (op.by || '') : ''; r.on = ''; r.pend = true; }
-    }
-  });
-  return [...m.values()];
-}
-function btn(t, cls, fn) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (cls) b.className = cls; b.onclick = () => fn(b); return b; }
-function rowEl(x, n, done) {
-  const r = document.createElement('div'), t = document.createElement('div'), no = document.createElement('span'), b = document.createElement('b'), sm = document.createElement('small'), bar = document.createElement('div');
-  r.className = 'mr' + (x.pend ? ' pend' : '') + (x.id === lastNew ? ' new' : '');
-  t.className = 'mt'; no.className = 'no'; no.textContent = n; b.textContent = x.mobile + (x.pend ? ' ⏳' : '');
-  sm.textContent = `IVRS ${x.ivrs} · ${x.name} · ${x.date} ${x.time}` + (done ? ` · ✅ ${x.by}${x.on ? ' ' + x.on : ''}` : '');
-  bar.className = 'mb';
-  bar.append(btn('📋 कॉपी', '', async c => {
-    try { await navigator.clipboard.writeText(x.mobile); c.textContent = '✓ कॉपी हुआ'; } catch (e) { c.textContent = 'कॉपी नहीं हुआ'; }
-    setTimeout(() => c.textContent = '📋 कॉपी', 1200);
-  }));
-  bar.append(done ? btn('↩ वापस भेजें', 'un', () => act('undo', x.id, r)) : btn('✅ Add हो गया', 'ok', () => act('done', x.id, r)));
-  t.append(no, b); r.append(t, sm, bar); return r;
-}
-function empty(t) { const d = document.createElement('div'); d.className = 'emp'; d.textContent = t; return d; }
-function drawAll() {
-  if (!user) return;
-  const all = model(), pend = all.filter(x => x.status !== 'Added'), done = all.filter(x => x.status === 'Added').reverse().slice(0, 100);
-  $('#wname').textContent = user.name;
-  $('#ph').textContent = `⏳ बाकी (billing में add करने हैं): ${pend.length}`;
-  $('#dsum').textContent = `✅ Add हो गए: ${all.filter(x => x.status === 'Added').length}`;
-  const pl = $('#plist'), dl = $('#dlist');
-  pl.textContent = ''; dl.textContent = '';
-  if (!pend.length) pl.append(empty('कोई नंबर बाकी नहीं 🎉'));
-  pend.forEach((x, i) => pl.append(rowEl(x, i + 1, false)));
-  done.forEach((x, i) => dl.append(rowEl(x, i + 1, true)));
-  const q = ld(QK, []).length;
-  $('#mstat').textContent = q ? `⏳ ${q} बदलाव भेजना बाकी है (छूकर दोबारा भेजें)` : '';
-  lastNew = '';
-}
-function codeBad() { showSetup('कोड बदल गया है या गलत है, सही कोड डालें'); }
-async function sync() {
-  if (syncing || !user || !navigator.onLine) return;
-  syncing = true; $('#wref').textContent = '⏳';
-  try {
-    let q = ld(QK, []);
-    while (q.length) {
-      const op = q[0];
-      let j;
-      try {
-        j = await call(op.op === 'add'
-          ? { action: 'add', id: op.id, date: op.date, time: op.time, ivrs: op.ivrs, mobile: op.mobile, name: op.name || user.name }
-          : { action: op.op, id: op.id, by: op.by || user.name });
-      } catch (x) { break; }
-      if (j && j.err === 'code') { codeBad(); return; }
-      if (j && (j.ok || j.err === 'invalid' || j.err === 'notfound')) { q.shift(); sv(QK, q); } else break;
-    }
-    try {
-      const j = await call({ action: 'list' });
-      if (j && j.ok) sv(CK, j.rows); else if (j && j.err === 'code') { codeBad(); return; }
-    } catch (x) {}
-  } finally { syncing = false; $('#wref').textContent = '🔄'; drawAll(); }
-}
-function act(op, id, rowNode) {
-  const q = ld(QK, []);
-  q.push({ op, id, by: user.name });
-  if (!sv(QK, q)) return;
-  rowNode.classList.add('out');
-  setTimeout(() => { drawAll(); sync(); }, 260);
-}
-function showSetup(msg) {
-  $('#mmain').hidden = true; $('#msetup').hidden = false;
-  $('#uname').value = user ? user.name : ''; $('#ucode').value = user ? user.code : '';
-  $('#serr').textContent = msg || '';
-  setTimeout(() => $(user && user.name ? '#ucode' : '#uname').focus(), 150);
-}
-async function setupGo() {
-  const name = $('#uname').value.replace(/\s+/g, ' ').trim().slice(0, 30), code = $('#ucode').value.trim();
-  if (name.length < 2) { $('#serr').textContent = 'अपना नाम डालें'; $('#uname').focus(); return; }
-  if (!code) { $('#serr').textContent = 'टीम कोड डालें'; $('#ucode').focus(); return; }
-  if (!MOB_URL || !navigator.onLine) { $('#serr').textContent = 'इंटरनेट चालू करके दोबारा कोशिश करें'; return; }
-  $('#sgo').textContent = '⏳ जाँच रहे हैं…';
-  try {
-    const j = await call({ action: 'list' }, code);
-    if (j && j.ok) {
-      user = { name, code }; sv(UK, user); sv(CK, j.rows);
-      $('#msetup').hidden = true; $('#mmain').hidden = false; drawAll(); sync();
-      setTimeout(() => $('#ivrs').focus(), 150);
-    } else $('#serr').textContent = j && j.err === 'code' ? 'कोड गलत है' : 'कुछ गड़बड़ हुई, दोबारा कोशिश करें';
-  } catch (x) { $('#serr').textContent = 'इंटरनेट नहीं मिला, दोबारा कोशिश करें'; }
-  $('#sgo').textContent = 'आगे बढ़ें';
-}
-function mobOpen() {
-  if (!user) { showSetup(); return; }
-  $('#msetup').hidden = true; $('#mmain').hidden = false; drawAll(); sync();
-  clearInterval(poll); poll = setInterval(() => { if (document.body.classList.contains('mobv') && !document.hidden) sync(); }, 30000);
-  setTimeout(() => $('#ivrs').focus(), 320);
-}
-function celebrate(t) {
-  const o = $('#ok'); $('#okt').textContent = t;
-  o.classList.remove('show'); void o.offsetWidth; o.classList.add('show');
-  clearTimeout(celebrate.id); celebrate.id = setTimeout(() => o.classList.remove('show'), 1400);
-}
-function addMob() {
-  const iv = $('#ivrs').value.replace(/\D/g, '');
-  let mb = $('#mno').value.replace(/\D/g, '');
-  if (mb.length === 12 && mb.startsWith('91')) mb = mb.slice(2); else if (mb.length === 11 && mb[0] === '0') mb = mb.slice(1);
-  const okIv = /^\d{10}$/.test(iv);
-  const err = !okIv ? 'IVRS नंबर सिर्फ 10 अंक का होना चाहिए' : !/^[6-9]\d{9}$/.test(mb) ? 'मोबाइल नंबर सिर्फ 10 अंक का होना चाहिए'
-    : model().some(x => x.ivrs === iv && x.mobile === mb) ? 'ये IVRS और मोबाइल पहले से लिस्ट में है' : '';
-  if (err) { $('#merr').textContent = err; $(!okIv ? '#ivrs' : '#mno').focus(); return; }
-  const n = new Date(), q = ld(QK, []), id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  q.push({ op: 'add', id, date: n.toLocaleDateString('en-GB').replace(/\//g, '-'), time: n.toTimeString().slice(0, 5), ivrs: iv, mobile: mb, name: user.name });
-  if (!sv(QK, q)) { $('#merr').textContent = 'फोन में सेव नहीं हो पाया, दोबारा कोशिश करें'; return; }
-  $('#ivrs').value = ''; $('#mno').value = ''; $('#merr').textContent = '';
-  lastNew = id; drawAll(); celebrate('नंबर जुड़ गया'); $('#ivrs').focus(); sync();
-}
-$('#madd').onclick = addMob;
-$('#sgo').onclick = setupGo;
-$('#wedit').onclick = () => showSetup();
-$('#wref').onclick = sync;
-$('#mstat').onclick = sync;
-$('#vMob').addEventListener('keydown', e => {
-  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
-  e.preventDefault();
-  const id = e.target.id;
-  if (id === 'ivrs') $('#mno').focus(); else if (id === 'mno') addMob(); else if (id === 'uname') $('#ucode').focus(); else if (id === 'ucode') setupGo();
-});
-window.addEventListener('online', sync);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && document.body.classList.contains('mobv')) sync(); });
 
 // PWA: ऑफलाइन चलाने के लिए ऐप फ़ाइलें सेव होती हैं (आपका डेटा नहीं)
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
